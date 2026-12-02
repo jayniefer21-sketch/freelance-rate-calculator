@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelance Hourly Rate Calculator – Free, No Signup</title>
+<meta name="description" content="Free freelance rate calculator. Enter your target income, expenses, taxes and billable hours to get the hourly rate, day rate and monthly retainer you should charge.">
+<meta property="og:title" content="Freelance Hourly Rate Calculator">
+<meta property="og:description" content="Work out the hourly rate, day rate and monthly retainer you need to charge. Free, private, runs in your browser.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I calculate my freelance hourly rate?","acceptedAnswer":{"@type":"Answer","text":"Add the income you want to take home to your yearly business expenses, divide by one minus your tax rate, then divide by the hours you can realistically bill in a year. This calculator does all of that for you."}},
+{"@type":"Question","name":"Why can't I just divide a salary by 2,080 hours?","acceptedAnswer":{"@type":"Answer","text":"Freelancers do not bill every working hour. Admin, sales, unpaid gaps, holidays and sick days all reduce billable time, and you also pay your own taxes and expenses. Dividing a salary by 2,080 hours understates the rate you need."}},
+{"@type":"Question","name":"What is a realistic billable percentage?","acceptedAnswer":{"@type":"Answer","text":"Many freelancers bill between 50% and 70% of their working hours. The rest goes to finding clients, invoicing, communication and learning."}},
+{"@type":"Question","name":"Is my data stored or sent anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Everything is calculated in your browser and nothing is uploaded."}}
+]}
+</script>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#16181d;--mute:#5b6270;--line:#e3e4e8;--accent:#1f6feb;--accent-ink:#fff;--soft:#eaf1fe}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.2;margin:8px 0 8px}
+h2{font-size:1.3rem;margin:40px 0 8px}
+p.lead{color:var(--mute);margin:0 0 24px;max-width:60ch}
+.grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:760px){.grid{grid-template-columns:1.1fr .9fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+label{display:block;font-weight:600;font-size:.92rem;margin:14px 0 4px}
+label:first-of-type{margin-top:0}
+.hint{font-weight:400;color:var(--mute);font-size:.82rem}
+input,select{width:100%;padding:10px 12px;font:inherit;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.out{background:var(--soft);border-color:#cfe0fc}
+.big{font-size:2.4rem;font-weight:700;line-height:1.1;margin:4px 0}
+.k{color:var(--mute);font-size:.85rem}
+.metric{padding:10px 0;border-top:1px solid #cfe0fc}
+.metric:first-of-type{border-top:0}
+.metric b{font-size:1.15rem}
+.note{font-size:.85rem;color:var(--mute);margin-top:12px}
+.cta{margin-top:28px;background:var(--ink);color:#fff;border-radius:14px;padding:22px}
+.cta h2{margin:0 0 6px;color:#fff;font-size:1.15rem}
+.cta p{margin:0 0 14px;color:#c9ccd3}
+.cta a{display:inline-block;background:#fff;color:var(--ink);text-decoration:none;font-weight:600;padding:10px 16px;border-radius:8px;margin:0 8px 8px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+footer{margin-top:40px;color:var(--mute);font-size:.85rem}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Freelance Hourly Rate Calculator</h1>
+  <p class="lead">Find out what you need to charge to actually take home the income you want, after taxes, expenses, holidays and unbilled hours. Free, private, no signup.</p>
+
+  <div class="grid">
+    <div class="card">
+      <label for="cur">Currency</label>
+      <select id="cur">
+        <option value="USD">USD ($)</option>
+        <option value="EUR">EUR (€)</option>
+        <option value="GBP">GBP (£)</option>
+        <option value="MYR">MYR (RM)</option>
+        <option value="SGD">SGD (S$)</option>
+        <option value="AUD">AUD (A$)</option>
+        <option value="CAD">CAD (C$)</option>
+        <option value="INR">INR (₹)</option>
+      </select>
+
+      <label for="net">Yearly income you want to take home <span class="hint">(after tax)</span></label>
+      <input id="net" type="number" min="0" step="1000" value="60000" inputmode="decimal">
+
+      <label for="exp">Yearly business expenses <span class="hint">(software, equipment, insurance, coworking…)</span></label>
+      <input id="exp" type="number" min="0" step="100" value="4000" inputmode="decimal">
+
+      <div class="row">
+        <div>
+          <label for="tax">Tax rate % <span class="hint">(estimate)</span></label>
+          <input id="tax" type="number" min="0" max="80" step="1" value="25" inputmode="decimal">
+        </div>
+        <div>
+          <label for="buf">Profit buffer % <span class="hint">(savings, slow months)</span></label>
+          <input id="buf" type="number" min="0" max="100" step="1" value="10" inputmode="decimal">
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="hpw">Working hours per week</label>
+          <input id="hpw" type="number" min="1" max="80" step="1" value="40" inputmode="decimal">
+        </div>
+        <div>
+          <label for="bill">Billable % of hours <span class="hint">(50–70% is typical)</span></label>
+          <input id="bill" type="number" min="1" max="100" step="1" value="60" inputmode="decimal">
+        </div>
+      </div>
+
+      <label for="off">Weeks off per year <span class="hint">(holidays, vacation, sick days)</span></label>
+      <input id="off" type="number" min="0" max="51" step="1" value="5" inputmode="decimal">
+    </div>
+
+    <div class="card out" aria-live="polite">
+      <div class="k">You should charge about</div>
+      <div class="big" id="hourly">–</div>
+      <div class="k">per billable hour</div>
+
+      <div class="metric"><div class="k">Day rate (8 hours)</div><b id="day">–</b></div>
+      <div class="metric"><div class="k">Monthly retainer (full-time equivalent)</div><b id="month">–</b></div>
+      <div class="metric"><div class="k">Gross revenue you need per year</div><b id="gross">–</b></div>
+      <div class="metric"><div class="k">Billable hours per year</div><b id="hours">–</b></div>
+      <div class="metric"><div class="k">Salary-equivalent hourly rate (for comparison)</div><b id="naive">–</b></div>
+
+      <p class="note" id="warn"></p>
+      <p class="note">This is an estimate, not tax or financial advice. Tax rules differ by country.</p>
+    </div>
+  </div>
+
+  <div class="cta">
+    <h2>Track your time and send the invoice</h2>
+    <p>Once you know your rate, put it to work: log client hours and turn them into a printable invoice.</p>
+    <a id="cta1" href="#" target="_blank" rel="noopener">Freelancer Timer &amp; Invoice</a>
+    <a id="cta2" href="#" target="_blank" rel="noopener">Notion Client &amp; Project Tracker</a>
+  </div>
+
+  <h2>How the rate is calculated</h2>
+  <p>Start with the income you want to take home and add your yearly business expenses. Divide by (1 − tax rate) to get the pre-tax revenue you need, then add your profit buffer. Finally, divide by the hours you can really bill: weeks worked × hours per week × billable percentage.</p>
+
+  <h2>Why a salary divided by 2,080 hours is too low</h2>
+  <p>An employee is paid for every working hour, with tax, equipment and time off handled for them. A freelancer pays for all of it, and spends part of every week on sales, admin and communication that nobody pays for. That is why your freelance rate has to be noticeably higher than the same salary expressed per hour. The comparison line above shows the gap.</p>
+
+  <h2>FAQ</h2>
+  <details><summary>How do I calculate my freelance hourly rate?</summary><p>Add the income you want to take home to your yearly business expenses, divide by one minus your tax rate, then divide by the hours you can realistically bill in a year. This calculator does that for you.</p></details>
+  <details><summary>What is a realistic billable percentage?</summary><p>Many freelancers bill between 50% and 70% of their working hours. The rest goes to finding clients, invoicing, communication and learning.</p></details>
+  <details><summary>Should I charge hourly or per project?</summary><p>Use your hourly rate as a floor. For fixed-price projects, estimate the hours, multiply by your rate, and add a margin for revisions and scope creep.</p></details>
+  <details><summary>Is my data stored anywhere?</summary><p>No. Everything is calculated in your browser and nothing is uploaded.</p></details>
+
+  <footer>Made by ACE INFINITY INNOVATIONS · <a href="https://aceinfinityinnovations.com" rel="noopener">aceinfinityinnovations.com</a></footer>
+</div>
+
+<script>
+// ---- Edit these two links after publishing ----
+var LINKS = {
+  timer: "https://jayniefer.gumroad.com/l/yftxb",
+  tracker: "https://jayniefer.gumroad.com/l/jkidfp"
+};
+// -----------------------------------------------
+document.getElementById("cta1").href = LINKS.timer;
+document.getElementById("cta2").href = LINKS.tracker;
+
+var $ = function (id) { return document.getElementById(id); };
+
+function calc(v) {
+  var weeks = Math.max(52 - v.off, 0);
+  var billableHours = weeks * v.hpw * (v.bill / 100);
+  var gross = ((v.net + v.exp) / (1 - v.tax / 100)) * (1 + v.buf / 100);
+  var hourly = billableHours > 0 ? gross / billableHours : NaN;
+  var naive = (v.net / 2080);
+  return {
+    billableHours: billableHours,
+    gross: gross,
+    hourly: hourly,
+    day: hourly * 8,
+    month: gross / 12,
+    naive: naive
+  };
+}
+
+function fmt(n, cur) {
+  if (!isFinite(n)) return "–";
+  try {
+    return new Intl.NumberFormat(undefined, { style: "currency", currency: cur, maximumFractionDigits: n < 100 ? 2 : 0 }).format(n);
+  } catch (e) { return n.toFixed(2); }
+}
+
+function read() {
+  var num = function (id) { var x = parseFloat($(id).value); return isFinite(x) && x >= 0 ? x : 0; };
+  var v = {
+    net: num("net"), exp: num("exp"), tax: Math.min(num("tax"), 80), buf: num("buf"),
+    hpw: num("hpw"), bill: Math.min(Math.max(num("bill"), 1), 100), off: Math.min(num("off"), 51)
+  };
+  return v;
+}
+
+function update() {
+  var cur = $("cur").value;
+  var r = calc(read());
+  $("hourly").textContent = fmt(r.hourly, cur);
+  $("day").textContent = fmt(r.day, cur);
+  $("month").textContent = fmt(r.month, cur);
+  $("gross").textContent = fmt(r.gross, cur);
+  $("hours").textContent = isFinite(r.billableHours) ? Math.round(r.billableHours).toLocaleString() + " h" : "–";
+  $("naive").textContent = fmt(r.naive, cur) + "/h";
+  var w = "";
+  if (r.billableHours < 600 && r.billableHours > 0) w = "That is very few billable hours per year. Check your hours, billable % and weeks off.";
+  $("warn").textContent = w;
+}
+
+["cur","net","exp","tax","buf","hpw","bill","off"].forEach(function (id) {
+  $(id).addEventListener("input", update);
+});
+update();
+</script>
+</body>
+</html>
